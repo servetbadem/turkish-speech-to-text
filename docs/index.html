@@ -1,0 +1,33 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkçe Speech to Text (STT) • Whisper ile sesi yazıya çevir | SesMetin</title>
+<meta name="description" content="SesMetin ile Türkçe ses ve video kayıtlarını kendi bilgisayarında yazıya çevir. Whisper tabanlı açık kaynak web arayüzü, Python API ve SRT altyazı oluşturma.">
+<link rel="canonical" href="{{ '/' | absolute_url }}">
+<meta property="og:image" content="{{ '/studio.png' | absolute_url }}">
+<style>
+body{max-width:840px;margin:4vw auto;padding:24px;font:18px/1.65 system-ui;color:#142f2b;background:#f5f8f5}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;letter-spacing:-.04em}
+a{color:#006555;font-weight:bold}img{width:100%;border:1px solid #cdded7;border-radius:20px;margin:28px 0}
+</style></head>
+<body><main>
+<b>SesMetin / Turkish Speech to Text</b>
+<h1>Türkçe ses kayıtlarını Whisper ile yazıya çevir</h1>
+<p>SesMetin, dersleri, röportajları ve videoları zaman damgalı metne dönüştüren açık kaynak bir STT uygulaması. Kendi bilgisayarında çalışır. Modeli indirdikten sonra çevrimdışı kullanabilirsin.</p>
+<a href="{{ site.github.repository_url }}#readme">GitHub’da kurulum rehberini aç →</a>
+<img src="studio.png" alt="SesMetin Türkçe transkript düzenleyicisi ve altyazı indirme seçenekleri">
+<h2>MP3 kaydından nasıl altyazı oluşturulur?</h2>
+<ol><li>Projeyi indirip yerel sunucuyu başlat. Tarayıcıda 127.0.0.1:8000 adresini aç.</li>
+<li>MP3 dosyanı bırak. Özel isimleri ses ve tanıma ayarlarına yazıp dönüştürmeyi başlat.</li>
+<li>Zaman damgalarına tıklayarak kaydı kontrol et. Metni düzeltip SRT veya WebVTT indir.</li></ol>
+<h2>Türkçe STT API</h2>
+<p>Python ve diğer istemciler <code>POST /api/v1/transcriptions</code> ile ses gönderebilir. Yanıtta metin, bölüm ve kelime zamanları bulunur. Tek dosya sınırı 30 dakika ve 200 MiB.</p>
+<h2>Ses kaydım nerede işleniyor?</h2>
+<p>Yerel kurulumda tarayıcı dosyayı aynı bilgisayardaki FastAPI uygulamasına gönderir. Bu tanıtım sayfası kayıt kabul etmez. Modelin yazdığı isimleri, tarihleri ve sayıları yayınlamadan önce dinleyerek doğrula.</p>
+<a href="{{ site.github.repository_url }}">Kaynak kodu ve API örnekleri</a>
+</main></body></html>

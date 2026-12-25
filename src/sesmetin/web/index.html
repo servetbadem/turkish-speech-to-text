@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   SesMetin • Türkçe konuşmayı yazıya çevir
+  </title>
+  <link href="/style.css" rel="stylesheet"/>
+  <script defer="" src="/app.js">
+  </script>
+ </head>
+ <body>
+  <header>
+   <strong>
+    <i>
+     ıIıılı
+    </i>
+    SesMetin
+   </strong>
+   <span id="health">
+    Bağlanıyor…
+   </span>
+   <a href="/docs">
+    API belgeleri ↗
+   </a>
+  </header>
+  <main>
+   <small>
+    TÜRKÇE   /   WHISPER
+   </small>
+   <h1>
+    Konuşmayı yazıya çevir
+   </h1>
+   <p>
+    Bir ses dosyası seç veya mikrofonla kaydet. Metni dinleyerek düzenle, altyazıya dönüştür.
+   </p>
+   <div class="grid">
+    <section>
+     <h2>
+      Ses kaynağı
+     </h2>
+     <input accept="audio/*,video/*,.m4a,.ogg,.webm" hidden="" id="file" type="file"/>
+     <button id="drop">
+      <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3" viewbox="0 0 48 48" width="44">
+       <path d="M6 21v6m6-12v18m6-25v32m6-22v12m6-18v24m6-20v16m6-10v4">
+       </path>
+      </svg>
+      <b id="name">
+       Dosya seç veya buraya bırak
+      </b>
+      <span>
+       WAV, MP3, M4A, WebM, MP4 ve diğerleri
+       <br/>
+       En fazla 200 MiB · 30 dakika
+      </span>
+     </button>
+     <audio controls="" hidden="">
+     </audio>
+     <button id="record">
+      ●   Mikrofonla kaydet
+     </button>
+     <details>
+      <summary>
+       Ses ve tanıma ayarları
+      </summary>
+      <label>
+       <input checked="" id="normalize" type="checkbox"/>
+       Ses seviyesini dengele
+      </label>
+      <label>
+       <input checked="" id="vad" type="checkbox"/>
+       Konuşma dışı bölümleri atla
+      </label>
+      <label>
+       Özel adlar ve terimler
+       <input id="prompt" maxlength="300" placeholder="Örn. Çanakkale, TÜBİTAK" type="text"/>
+      </label>
+     </details>
+     <button disabled="" id="run">
+      Metne dönüştür →
+     </button>
+     <div id="status" role="status">
+     </div>
+    </section>
+    <section>
+     <div class="row">
+      <h2>
+       Transkript
+      </h2>
+      <button id="clear">
+       Temizle
+      </button>
+     </div>
+     <div id="empty">
+      <div aria-hidden="true" id="wave">
+      </div>
+      <b>
+       Metnin burada görünecek
+      </b>
+      <p>
+       Zaman damgalarıyla kaydın istediğin bölümüne dönebilirsin.
+      </p>
+     </div>
+     <div hidden="" id="result">
+      <p id="info">
+      </p>
+      <input aria-label="Metinde ara" id="search" placeholder="Metinde ara…" type="search"/>
+      <div id="segments">
+      </div>
+      <div class="row">
+       <button id="copy">
+        Kopyala
+       </button>
+       <select aria-label="Dosya biçimi" id="format">
+        <option>
+         TXT
+        </option>
+        <option>
+         SRT
+        </option>
+        <option>
+         VTT
+        </option>
+        <option>
+         JSON
+        </option>
+       </select>
+       <button id="save">
+        İndir ↓
+       </button>
+      </div>
+     </div>
+    </section>
+   </div>
+   <footer>
+    Yerel işlem · Kayıt bu sunucuda işlenir. Düzenlemeler sayfa kapatılınca silinir. Yalnızca izinli kayıtlar kullan.
+   </footer>
+  </main>
+ </body>
+</html>

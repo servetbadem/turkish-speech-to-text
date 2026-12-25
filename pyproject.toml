@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sesmetin"
+version = "0.1.0"
+description = "Local Turkish speech to text with Whisper, FastAPI and timed subtitles"
+requires-python = ">=3.11"
+dependencies = ["msvc-runtime>=14.4; sys_platform == 'win32' and platform_machine == 'AMD64'","faster-whisper>=1.1,<2","av>=13","numpy>=1.26","fastapi>=0.115,<1","uvicorn>=0.30,<1","python-multipart>=0.0.20"]
+
+[project.optional-dependencies]
+metrics = ["rapidfuzz>=3"]
+dev = ["pytest","httpx","ruff"]
+
+[project.scripts]
+sesmetin = "sesmetin.cli:main"
+
+[tool.setuptools.package-data]
+sesmetin = ["web/*"]
