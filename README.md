@@ -6,7 +6,14 @@
 
 ![SesMetin arayüzünde Türkçe bir WAV kaydının düzenlenebilir transkripti](docs/studio.png)
 
-[Kurulum](#kurulum) · [Web arayüzü](#web-arayüzü) · [API](#api) · [Komut satırı](#komut-satırı) · [Kalite ölçümü](#kalite-ölçümü) · [Yol haritası](PLAN.md)
+[Kurulum](#kurulum) · [Web arayüzü](#web-arayüzü) · [API](#api) · [Komut satırı](#komut-satırı) · [Kalite ölçümü](#kalite-ölçümü) · [Yol haritası](docs/ROADMAP.md) · [Mimari](docs/ARCHITECTURE.md) · [Sürüm geçmişi](CHANGELOG.md)
+
+## 0.2 ile uzun düzenleme oturumları
+
+- **Sırayı takip edin.** Arayüz dönüşüm aşamasını gösterir. İptal isteği ilk uygun kontrol noktasında uygulanır. Birden fazla sekmeden toplam üç aktif iş gönderebilirsiniz.
+- **Kayıt analizi** bölümünde ses seviyesini, tepeye yakın örnek oranını ve kazancı inceleyin. **Kontrol et** düğmesi düşük olasılıklı kelimeler içeren bölümleri süzer. Zaman düğmesinin üzerine geldiğinizde bu kelimeleri görebilirsiniz.
+- **Dinleyerek düzeltin.** 0,75× ile 2× arası hız seçin, beş saniye geri sarın. Aranan ifadeyi tüm bölümlerde değiştirebilir, son 30 düzenleme grubunu geri alabilirsiniz. Toplu değiştirme görünür filtreyle sınırlı değildir.
+- **Kaldığınız yerden devam edin.** JSON indirip daha sonra **JSON aç** ile yükleyin. Dinlemek için önce aynı sesi seçin, ardından JSON açın. Ses otomatik eşleştirilmez. Dosya sınırı 10 MiB ve 5.000 bölümdür. JSON metni içerir, ses içermez.
 
 ## Neler yapabilirsiniz?
 
@@ -64,6 +71,15 @@ Model önbelleği adlandırılmış volume içinde kalır. İlk çalıştırmada
 **Çalışmanızı indirin.** Yeni dosya seçmek, yeniden dönüştürmek, temizlemek veya sayfayı kapatmak kaydedilmemiş düzenlemeleri siler. Altyazıları yayımlamadan önce satır uzunluğu ve zamanlamayı kontrol edin.
 
 ## API
+
+Kısa istekler için senkron uç, ilerleme ve iptal için [iş kuyruğu ve çalışan Python örneği](docs/ARCHITECTURE.md) kullanılabilir.
+
+| Yöntem | Yol | Sonuç |
+| --- | --- | --- |
+| POST | /api/v1/jobs | 202 ve iş kimliği |
+| GET | /api/v1/jobs/{id}?result=true | Durum, yüzde ve hazırsa sonuç |
+| DELETE | /api/v1/jobs/{id} | İptal veya silme |
+
 
 [Swagger UI](http://127.0.0.1:8000/docs) ve [OpenAPI](http://127.0.0.1:8000/openapi.json) sunucu çalışırken erişilebilir. Durum kontrolü için `GET /health` model, cihaz, yüklenme ve meşguliyet bilgisini verir.
 
@@ -136,6 +152,18 @@ Get-ChildItem .\recordings -Filter *.wav | ForEach-Object {
 }
 ```
 
+### Dizinleri tek modelle işleme
+
+Eski kurulumda yeni komutları eklemek için sanal ortamda `python -m pip install -e .` çalıştırın.
+
+```bash
+sesmetin-doctor
+sesmetin-batch recordings transcripts --recursive -f json > report.jsonl
+sesmetin-batch recordings subtitles -f srt --prompt "Kızılırmak, Sivas"
+```
+
+Her çağrı bir model kullanır. Alt dizin düzeni korunur. Örneğin ders.wav için ders.wav.json üretilir. Mevcut hedefler atlanır. Modeli veya ayarları değiştirirseniz yeni bir çıktı klasörü seçin. Tamamlanan dosyalar sabit bağlantı (hard link) ile yayımlandığı için NTFS gibi bunu destekleyen bir hedef kullanın. Hatalar sonraki kaydı engellemez. Standart çıktı dosya başına JSON, standart hata akışı toplam sayılardır. En az bir hata varsa çıkış kodu 1 olur. Rapor dosya adları içerebilir.
+
 ## Model ve ses işleme
 
 PyAV ilk ses akışını çözer ve tek kanallı 16 kHz PCM üretir. NumPy sabit sinyal kaymasını giderir. İsteğe bağlı normalizasyon kazancı en fazla dört kat artırır. Bu işlem arka plan gürültüsünü de yükseltebilir. Konuşma algılama kapatılabilir. Whisper dil kodu `tr`, görev `transcribe`, beam boyutu 5'tir.
@@ -170,6 +198,8 @@ UTF-8 referans ve tahmin metinlerinde Türkçe İ/ı dönüşümü uygulanır, n
 
 Yerel denemede Microsoft Tolga ile üretilen 6,348 saniyelik tek bir örnekte base CPU int8 modeli “Merhaba, bugün Türkçe konuşmayı yazıya dönüştürüyoruz. İstanbul çok güzel bir şehir.” metnini iki cümle arasında virgül kullanarak tanıdı. Normalizasyon sonrası WER ve CER %0 oldu. Bu örnek yalnızca işlev kontrolüdür. Doğal konuşma, farklı ağızlar, uzaktan mikrofon ve üst üste konuşmalar için genellenemez.
 
+İsteğe bağlı editör testi için Chrome kurulu ve sunucu 8000 portunda çalışırken ayrı terminalde `python -m pip install playwright` ve `python scripts/check_editor.py` çalıştırın. Bu test ses yüklemeden JSON açmayı, filtreleri, toplu düzeltmeyi, geri almayı, indirmeyi ve dar ekranı denetler.
+
 ## Sorun giderme
 
 - **DLL yüklenemiyor.** Windows x64 ortamında proje bağımlılıklarını yeniden kurun. Gerekirse Microsoft Visual C++ Redistributable x64 kurulumunu kontrol edin.
@@ -184,7 +214,10 @@ Yerel denemede Microsoft Tolga ile üretilen 6,348 saniyelik tek bir örnekte ba
 src/sesmetin/
   audio.py           Ses çözme ve ön işleme
   transcription.py   Model yaşam döngüsü ve Türkçe çıkarım
-  api.py             HTTP uçları ve tek iş denetimi
+  api.py             Senkron ve kuyruklu HTTP uçları
+  jobs.py            FIFO, iptal ve süre sonu
+  batch.py           Dizin tabanlı dönüşüm
+  doctor.py          Yerel bağımlılık denetimi
   cli.py             Komut satırı
   export.py          CLI metin ve altyazı biçimleri
   web/               HTML, CSS ve tarayıcı düzenleyicisi

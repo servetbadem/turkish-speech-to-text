@@ -3,7 +3,7 @@ cd /d "%~dp0"
 if not exist .venv\Scripts\python.exe (
   python -m venv .venv || goto failed
 )
-.venv\Scripts\python.exe -c "import sesmetin.api, faster_whisper, onnxruntime" >nul 2>&1
+.venv\Scripts\python.exe -c "import sesmetin.api, faster_whisper, onnxruntime, importlib.metadata as m; assert m.version('sesmetin') == '0.2.0'" >nul 2>&1
 if errorlevel 1 (
   .venv\Scripts\python.exe -m pip install -c constraints.txt -e . || goto failed
 )

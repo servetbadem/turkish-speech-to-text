@@ -107,3 +107,11 @@ def test_uploaded_stream(monkeypatch):
         "/api/v1/transcriptions", files={"file": ("ses.wav", recording().getvalue())}
     )
     assert r.json()["text"] == "Türkçe"
+
+
+def test_input_metrics_before_gain():
+    metrics = {}
+    audio.prepare(recording(), metrics=metrics)
+    assert -14 < metrics["rms_dbfs"] < -12
+    assert metrics["near_full_scale_pct"] == 0
+    assert 3 < metrics["gain"] < 3.2

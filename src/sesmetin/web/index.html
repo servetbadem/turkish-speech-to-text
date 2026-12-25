@@ -27,7 +27,7 @@
   </header>
   <main>
    <small>
-    TÜRKÇE   /   WHISPER
+    TÜRKÇE   /   WHISPER   /   0.2
    </small>
    <h1>
     Konuşmayı yazıya çevir
@@ -57,6 +57,10 @@
      </button>
      <audio controls="" hidden="">
      </audio>
+<div class="tools" id="playback" hidden>
+<button id="back">↶ 5 sn</button>
+<select id="speed" aria-label="Dinleme hızı"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select>
+<span>× hız</span></div>
      <button id="record">
       ●   Mikrofonla kaydet
      </button>
@@ -80,7 +84,8 @@
      <button disabled="" id="run">
       Metne dönüştür →
      </button>
-     <div id="status" role="status">
+     <div hidden id="activity" class="tools"><progress aria-label="Dönüşüm ilerlemesi" max="100" id="meter"></progress><button id="cancel">İptal et</button></div>
+<div id="status" role="status">
      </div>
     </section>
     <section>
@@ -88,7 +93,9 @@
       <h2>
        Transkript
       </h2>
-      <button id="clear">
+      <input id="project" type="file" accept=".json" hidden>
+<button id="restore">JSON aç</button>
+<button id="clear">
        Temizle
       </button>
      </div>
@@ -105,8 +112,18 @@
      <div hidden="" id="result">
       <p id="info">
       </p>
+      <details id="readings" hidden>
+       <summary>Kayıt analizi</summary>
+       <p id="levels"></p>
+      </details>
       <input aria-label="Metinde ara" id="search" placeholder="Metinde ara…" type="search"/>
-      <div id="segments">
+      <div class="tools">
+<button id="review" aria-pressed="false">Kontrol et</button>
+<button id="replace">Tümünü değiştir</button>
+<button id="undo" disabled>Geri al</button>
+</div>
+<div id="summary" role="status"></div>
+<div id="segments">
       </div>
       <div class="row">
        <button id="copy">
@@ -134,7 +151,7 @@
     </section>
    </div>
    <footer>
-    Yerel işlem · Kayıt bu sunucuda işlenir. Düzenlemeler sayfa kapatılınca silinir. Yalnızca izinli kayıtlar kullan.
+    Yerel işlem · Kayıt bu sunucuda işlenir. Daha sonra devam etmek için JSON indir. Yalnızca izinli kayıtlar kullan.
    </footer>
   </main>
  </body>

@@ -275,3 +275,29 @@ input {
         flex-wrap: wrap
     }
 }
+.tools {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:12px 0;
+}
+.tools button, #restore, #speed {
+    font-size:14px;
+    padding:7px 10px;
+}
+#segments { position:relative }
+#summary { font-size:14px; color:#526761 }
+#meter { flex:1; min-width:80px; accent-color:#006555 }
+#cancel { color:#982c23 }
+#review[aria-pressed=true], .uncertain button {
+    background:#fff1cd;
+    color:#713c06;
+    border-color:#dbad54;
+}
+.playing textarea {
+    background:#effbf4;
+    border-color:#08705b;
+    box-shadow:inset 4px 0 #08705b;
+}
+.row {flex-wrap:wrap}

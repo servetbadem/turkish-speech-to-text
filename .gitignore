@@ -12,3 +12,5 @@ transcripts/
 *.webm
 build/
 dist/
+report.jsonl
+subtitles/

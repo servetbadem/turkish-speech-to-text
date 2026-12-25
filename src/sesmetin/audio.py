@@ -12,7 +12,7 @@ class AudioError(ValueError):
     pass
 
 
-def prepare(source, normalize=True):
+def prepare(source, normalize=True, *, metrics=None):
     source.seek(0, 2)
     if source.tell() > MAX_BYTES:
         raise AudioError("Dosya 200 MiB sınırını aşıyor.")
@@ -42,10 +42,19 @@ def prepare(source, normalize=True):
         raise AudioError("En az 0,25 saniyelik bir kayıt seçin.")
     samples = np.frombuffer(pcm, dtype="<i2").astype("float32")
     samples /= 32768
+    if metrics is not None:
+        extreme = np.count_nonzero(samples >= 0.999) + np.count_nonzero(
+            samples <= -0.999
+        )
+        metrics["near_full_scale_pct"] = round(100 * extreme / len(samples), 3)
     samples -= samples.mean()
     peak = float(np.abs(samples).max())
     if peak < 0.0001:
         raise AudioError("Kayıtta duyulabilir ses bulunamadı.")
-    if normalize:
-        samples *= min(4, 0.95 / peak)
-    return samples.clip(-1, 1)
+    gain = min(4, 0.95 / peak) if normalize else 1
+    if metrics is not None:
+        rms = float(np.linalg.norm(samples)) / len(samples) ** 0.5
+        metrics["rms_dbfs"] = round(float(20 * np.log10(rms)), 1)
+        metrics["gain"] = round(gain, 3)
+    samples *= gain
+    return samples.clip(-1, 1, out=samples)

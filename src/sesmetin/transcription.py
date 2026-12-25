@@ -20,10 +20,19 @@ def engine():
     )
 
 
-def transcribe(source, normalize=True, vad=True, prompt=""):
+def transcribe(source, normalize=True, vad=True, prompt="", *, report=None):
     start = time.monotonic()
-    audio = prepare(source, normalize)
-    iterator, _ = engine().transcribe(
+    metrics = {}
+    audio = prepare(source, normalize, metrics=metrics)
+
+    def notify(stage, value):
+        if report:
+            report(stage, value)
+
+    notify("loading", 5)
+    model = engine()
+    notify("transcribing", 10)
+    iterator, _ = model.transcribe(
         audio,
         language="tr",
         task="transcribe",
@@ -33,6 +42,12 @@ def transcribe(source, normalize=True, vad=True, prompt=""):
         condition_on_previous_text=False,
         beam_size=5,
     )
+
+    def tracked():
+        for segment in iterator:
+            notify("transcribing", 10 + 89 * segment.end * RATE / len(audio))
+            yield segment
+
     segments = [
         {
             "start": s.start,
@@ -48,11 +63,12 @@ def transcribe(source, normalize=True, vad=True, prompt=""):
                 for w in s.words or []
             ],
         }
-        for s in iterator
+        for s in tracked()
         if s.text.strip()
     ]
     return {
         "language": "tr",
+        "audio": metrics,
         "model": os.path.basename(MODEL),
         "duration": round(len(audio) / RATE, 3),
         "elapsed": round(time.monotonic() - start, 3),
